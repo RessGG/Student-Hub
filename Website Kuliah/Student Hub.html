@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Hub — Produktivitas Mahasiswa</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Student Hub</h1>
+        <p class="subtitle">Kalkulator IP/IPK, jadwal kuliah, daftar tugas, dan timer Pomodoro</p>
+      </div>
+      <div class="summary-badges">
+        <div class="badge">
+          <span>IP Semester</span>
+          <strong id="ip-semester">0.00</strong>
+        </div>
+        <div class="badge">
+          <span>Proyeksi IPK</span>
+          <strong id="ipk-baru">0.00</strong>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="gpa-tab">Kalkulator IP / IPK</button>
+      <button class="tab-btn" data-tab="schedule-tab">Jadwal Kuliah</button>
+      <button class="tab-btn" data-tab="tasks-tab">Daftar Tugas</button>
+      <button class="tab-btn" data-tab="pomodoro-tab">Pomodoro Timer</button>
+    </nav>
+
+    <!-- TAB 1: KALKULATOR IP / IPK -->
+    <section id="gpa-tab" class="tab-panel active">
+      <div class="card">
+        <h2>Data Kumulatif Sebelumnya</h2>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="prev-ipk">IPK Sebelumnya (0.00 - 4.00)</label>
+            <input type="number" id="prev-ipk" step="0.01" min="0" max="4" value="3.45" />
+          </div>
+          <div class="form-group">
+            <label for="prev-sks">Total SKS Lulus Sebelumnya</label>
+            <input type="number" id="prev-sks" min="0" value="60" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header-row">
+          <h2>Mata Kuliah Semester Ini</h2>
+          <button id="add-course-btn" class="btn btn-primary">+ Tambah Mata Kuliah</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mata Kuliah</th>
+                <th>SKS</th>
+                <th>Nilai</th>
+                <th>Bobot</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="course-list"></tbody>
+          </table>
+        </div>
+
+        <div class="gpa-result-bar">
+          <div>Total SKS Semester: <strong id="sem-sks">0</strong> SKS</div>
+          <div>Predikat Proyeksi IPK: <strong id="predikat">-</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: JADWAL KULIAH -->
+    <section id="schedule-tab" class="tab-panel">
+      <div class="card">
+        <h2>Tambah Jadwal Kuliah</h2>
+        <form id="schedule-form" class="schedule-form">
+          <select id="sched-day">
+            <option value="Senin">Senin</option>
+            <option value="Selasa">Selasa</option>
+            <option value="Rabu">Rabu</option>
+            <option value="Kamis">Kamis</option>
+            <option value="Jumat">Jumat</option>
+            <option value="Sabtu">Sabtu</option>
+          </select>
+          <input type="text" id="sched-time" placeholder="08:00 - 10:30" required />
+          <input type="text" id="sched-course" placeholder="Nama mata kuliah" required />
+          <input type="text" id="sched-room" placeholder="Ruang / Dosen" required />
+          <button type="submit" class="btn btn-primary">Simpan Jadwal</button>
+        </form>
+      </div>
+
+      <div id="schedule-board" class="schedule-grid"></div>
+    </section>
+
+    <!-- TAB 3: DAFTAR TUGAS -->
+    <section id="tasks-tab" class="tab-panel">
+      <div class="card">
+        <h2>Tambah Tugas Kuliah</h2>
+        <form id="task-form" class="task-form">
+          <input type="text" id="task-title" placeholder="Contoh: Laporan Praktikum Basis Data" required />
+          <input type="text" id="task-course" placeholder="Mata kuliah" required />
+          <select id="task-priority">
+            <option value="Tinggi">Prioritas Tinggi</option>
+            <option value="Sedang" selected>Prioritas Sedang</option>
+            <option value="Rendah">Prioritas Rendah</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Simpan Tugas</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header-row">
+          <h2>Progres Tugas (<span id="task-progress-text">0/0 selesai</span>)</h2>
+        </div>
+        <div class="progress-track">
+          <div id="task-progress-bar" class="progress-fill"></div>
+        </div>
+        <ul id="task-list" class="task-list"></ul>
+      </div>
+    </section>
+
+    <!-- TAB 4: POMODORO TIMER -->
+    <section id="pomodoro-tab" class="tab-panel">
+      <div class="card pomodoro-card">
+        <div class="mode-switch">
+          <button id="mode-focus" class="mode-btn active">Fokus (25 Menit)</button>
+          <button id="mode-break" class="mode-btn">Istirahat (5 Menit)</button>
+        </div>
+        <div id="timer-display" class="timer-display">25:00</div>
+        <p id="timer-status" class="timer-status">Siap mulai sesi belajar</p>
+        <div class="timer-actions">
+          <button id="start-pause-btn" class="btn btn-primary">Mulai</button>
+          <button id="reset-btn" class="btn btn-secondary">Reset</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
